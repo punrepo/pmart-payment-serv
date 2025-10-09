@@ -8,7 +8,7 @@ public enum PaymentErrorCode {
     GATEWAY_NOT_FOUND(HttpStatus.NOT_FOUND),
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
     PAYMENT_TIMEOUT(HttpStatus.REQUEST_TIMEOUT),
-    UNKNOWN_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
+    UNKNOWN_ERROR(HttpStatus.INTERNAL_SERVER_ERROR),
     INVALID_REQUEST(HttpStatus.BAD_REQUEST);
 
     private final HttpStatus httpStatus;

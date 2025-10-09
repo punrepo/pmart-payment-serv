@@ -1,5 +1,7 @@
 package com.pmart.pmartpaymentserv.paymentgateways;
 
+import com.pmart.pmartpaymentserv.dtos.PaymentRequestDTO;
+
 public interface PaymentGateway {
-    String generatePaymentLink();
+    String generatePaymentLink(PaymentRequestDTO paymentRequest);
 }
