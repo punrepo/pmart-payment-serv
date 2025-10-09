@@ -1,5 +1,7 @@
 package com.pmart.pmartpaymentserv.paymentgateways;
 
+import com.pmart.pmartpaymentserv.exceptions.PaymentProcessingException;
+import com.pmart.pmartpaymentserv.exceptions.PaymentErrorCode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
@@ -32,6 +34,15 @@ public class PaymentGatewayFactory {
         if (gateway == null) {
             throw new IllegalArgumentException("Unsupported payment gateway: " + gatewayType);
         }
+
+        if (!gateways.containsKey(gatewayType.toLowerCase())) {
+            throw new PaymentProcessingException(
+                    "Payment gateway not supported: " + gatewayType,
+                    gatewayType,
+                    PaymentErrorCode.GATEWAY_NOT_FOUND
+            );
+        }
+
         return gateway;
     }
 }
