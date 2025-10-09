@@ -1,14 +1,20 @@
 package com.pmart.pmartpaymentserv.controllers;
 
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.pmart.pmartpaymentserv.dtos.PaymentRequestDTO;
+import com.pmart.pmartpaymentserv.services.PaymentService;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/payments")
+@RequestMapping("/api/payments/v1")
 public class PaymentController {
+    PaymentService paymentService;
+    public PaymentController(PaymentService paymentService){
+        this.paymentService = paymentService;
+    }
+
     @PostMapping("/initiate")
-    public String initiatePayment(Long orderId){
-        return "Payment link for order " + orderId;
+    public String initiatePayment(@RequestParam String gateway,
+                                  @RequestBody PaymentRequestDTO paymentRequest){
+        return "Payment link :" + paymentService.generatePaymentLink(gateway, paymentRequest);
     }
 }
