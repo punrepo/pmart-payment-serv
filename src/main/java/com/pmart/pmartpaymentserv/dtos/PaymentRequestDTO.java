@@ -14,6 +14,8 @@ package com.pmart.pmartpaymentserv.dtos;
 
  */
 
+import com.pmart.pmartpaymentserv.enums.PaymentType;
+
 public class PaymentRequestDTO {
     private final String productName;
     private final Long amount;
@@ -22,6 +24,9 @@ public class PaymentRequestDTO {
     private final String description; // optional future field
     private final String customerEmail; // optional future field
 
+    private final Long orderId; // optional depending on payment type. field
+    private final Long quantity; // optional future field
+    private final PaymentType paymentType;
     private PaymentRequestDTO(Builder builder) {
         this.productName = builder.productName;
         this.amount = builder.amount;
@@ -29,6 +34,10 @@ public class PaymentRequestDTO {
         this.successRedirectUrl = builder.successRedirectUrl;
         this.description = builder.description;
         this.customerEmail = builder.customerEmail;
+        this.orderId = builder.orderId;
+        this.quantity = builder.quantity;
+        this.paymentType = builder.paymentType;
+
     }
 
     // Getters only (for immutability)
@@ -39,6 +48,10 @@ public class PaymentRequestDTO {
     public String getDescription() { return description; }
     public String getCustomerEmail() { return customerEmail; }
 
+    public Long getOrderId() { return orderId; }
+    public Long getQuantity() { return quantity; }
+    public PaymentType getPaymentType() { return paymentType; }
+
     //  Builder Pattern
     public static class Builder {
         private String productName;
@@ -47,6 +60,10 @@ public class PaymentRequestDTO {
         private String successRedirectUrl;
         private String description;
         private String customerEmail;
+        private Long orderId;
+        private Long quantity;
+        private PaymentType paymentType;
+
 
         public Builder productName(String productName) {
             this.productName = productName;
@@ -75,6 +92,21 @@ public class PaymentRequestDTO {
 
         public Builder customerEmail(String customerEmail) {
             this.customerEmail = customerEmail;
+            return this;
+        }
+
+        public Builder orderId(Long orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        public Builder quantity(Long quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        public Builder paymentType(PaymentType paymentType) {
+            this.paymentType = paymentType;
             return this;
         }
 
